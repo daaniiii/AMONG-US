@@ -1,0 +1,537 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Gaming Dark Theme - Violet/Purple avec bon contraste */
+  --background: oklch(0.13 0.03 285);
+  --foreground: oklch(0.98 0.01 285);
+  --card: oklch(0.18 0.03 285);
+  --card-foreground: oklch(0.98 0.01 285);
+  --popover: oklch(0.15 0.03 285);
+  --popover-foreground: oklch(0.98 0.01 285);
+  --primary: oklch(0.65 0.28 300);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.25 0.04 285);
+  --secondary-foreground: oklch(0.92 0.02 285);
+  --muted: oklch(0.22 0.03 285);
+  --muted-foreground: oklch(0.65 0.03 285);
+  --accent: oklch(0.72 0.22 330);
+  --accent-foreground: oklch(0.1 0.02 285);
+  --destructive: oklch(0.58 0.24 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.30 0.04 285);
+  --input: oklch(0.22 0.03 285);
+  --ring: oklch(0.65 0.28 300);
+  --chart-1: oklch(0.65 0.28 300);
+  --chart-2: oklch(0.72 0.22 330);
+  --chart-3: oklch(0.78 0.18 50);
+  --chart-4: oklch(0.62 0.22 200);
+  --chart-5: oklch(0.68 0.20 145);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.15 0.03 285);
+  --sidebar-foreground: oklch(0.98 0.01 285);
+  --sidebar-primary: oklch(0.65 0.28 300);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.25 0.04 285);
+  --sidebar-accent-foreground: oklch(0.92 0.02 285);
+  --sidebar-border: oklch(0.30 0.04 285);
+  --sidebar-ring: oklch(0.65 0.28 300);
+  
+  /* Custom Gaming Colors */
+  --gaming-purple: oklch(0.65 0.28 300);
+  --gaming-pink: oklch(0.72 0.22 330);
+  --gaming-teal: oklch(0.68 0.18 185);
+  --gaming-gold: oklch(0.82 0.18 85);
+  --gaming-emerald: oklch(0.68 0.20 145);
+  --gaming-surface: oklch(0.20 0.03 285);
+  --gaming-surface-light: oklch(0.28 0.04 285);
+}
+
+.dark {
+  --background: oklch(0.13 0.03 285);
+  --foreground: oklch(0.98 0.01 285);
+  --card: oklch(0.18 0.03 285);
+  --card-foreground: oklch(0.98 0.01 285);
+  --popover: oklch(0.15 0.03 285);
+  --popover-foreground: oklch(0.98 0.01 285);
+  --primary: oklch(0.65 0.28 300);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.25 0.04 285);
+  --secondary-foreground: oklch(0.92 0.02 285);
+  --muted: oklch(0.22 0.03 285);
+  --muted-foreground: oklch(0.65 0.03 285);
+  --accent: oklch(0.72 0.22 330);
+  --accent-foreground: oklch(0.1 0.02 285);
+  --destructive: oklch(0.58 0.24 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.30 0.04 285);
+  --input: oklch(0.22 0.03 285);
+  --ring: oklch(0.65 0.28 300);
+  --chart-1: oklch(0.65 0.28 300);
+  --chart-2: oklch(0.72 0.22 330);
+  --chart-3: oklch(0.78 0.18 50);
+  --chart-4: oklch(0.62 0.22 200);
+  --chart-5: oklch(0.68 0.20 145);
+  --sidebar: oklch(0.15 0.03 285);
+  --sidebar-foreground: oklch(0.98 0.01 285);
+  --sidebar-primary: oklch(0.65 0.28 300);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.25 0.04 285);
+  --sidebar-accent-foreground: oklch(0.92 0.02 285);
+  --sidebar-border: oklch(0.30 0.04 285);
+  --sidebar-ring: oklch(0.65 0.28 300);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gaming-purple: var(--gaming-purple);
+  --color-gaming-pink: var(--gaming-pink);
+  --color-gaming-teal: var(--gaming-teal);
+  --color-gaming-gold: var(--gaming-gold);
+  --color-gaming-emerald: var(--gaming-emerald);
+  --color-gaming-surface: var(--gaming-surface);
+  --color-gaming-surface-light: var(--gaming-surface-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply bg-background;
+  }
+}
+
+/* Custom scrollbar - Gaming style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, oklch(0.65 0.28 300), oklch(0.72 0.22 330));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, oklch(0.72 0.28 300), oklch(0.78 0.22 330));
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.65 0.28 300 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.65 0.28 300 / 0.6);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes score-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-score-pop {
+  animation: score-pop 0.5s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Gaming card styles */
+.gaming-card {
+  background: linear-gradient(
+    145deg,
+    oklch(0.20 0.03 285) 0%,
+    oklch(0.15 0.03 285) 100%
+  );
+  border: 1px solid oklch(0.30 0.06 300 / 0.3);
+  box-shadow: 
+    0 4px 20px oklch(0 0 0 / 0.4),
+    inset 0 1px 0 oklch(1 0 0 / 0.05);
+}
+
+.gaming-card-highlight {
+  background: linear-gradient(
+    145deg,
+    oklch(0.25 0.05 300) 0%,
+    oklch(0.18 0.04 300) 100%
+  );
+  border: 2px solid oklch(0.65 0.28 300 / 0.5);
+  box-shadow: 
+    0 4px 30px oklch(0.65 0.28 300 / 0.3),
+    inset 0 1px 0 oklch(1 0 0 / 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, oklch(0.72 0.22 330) 0%, oklch(0.65 0.28 300) 50%, oklch(0.68 0.18 185) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Neon glow effects */
+.neon-glow-purple {
+  box-shadow: 
+    0 0 5px oklch(0.65 0.28 300),
+    0 0 20px oklch(0.65 0.28 300 / 0.5),
+    0 0 40px oklch(0.65 0.28 300 / 0.3);
+}
+
+.neon-glow-pink {
+  box-shadow: 
+    0 0 5px oklch(0.72 0.22 330),
+    0 0 20px oklch(0.72 0.22 330 / 0.5),
+    0 0 40px oklch(0.72 0.22 330 / 0.3);
+}
+
+.neon-glow-gold {
+  box-shadow: 
+    0 0 5px oklch(0.82 0.18 85),
+    0 0 20px oklch(0.82 0.18 85 / 0.5),
+    0 0 40px oklch(0.82 0.18 85 / 0.3);
+}
+
+/* Timer styles */
+.timer-urgent {
+  animation: shake 0.3s ease-in-out infinite;
+  background: linear-gradient(90deg, oklch(0.58 0.24 25) 0%, oklch(0.65 0.22 35) 100%);
+}
+
+.timer-warning {
+  background: linear-gradient(90deg, oklch(0.78 0.18 50) 0%, oklch(0.82 0.16 60) 100%);
+}
+
+.timer-normal {
+  background: linear-gradient(90deg, oklch(0.65 0.28 300) 0%, oklch(0.72 0.22 330) 100%);
+}
+
+/* Button hover effects */
+.gaming-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.gaming-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(1 0 0 / 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.gaming-button:hover::before {
+  left: 100%;
+}
+
+/* Badge glow */
+.badge-glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Question card styles */
+.question-card {
+  position: relative;
+}
+
+.question-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    45deg,
+    oklch(0.65 0.28 300),
+    oklch(0.72 0.22 330),
+    oklch(0.68 0.18 185),
+    oklch(0.65 0.28 300)
+  );
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.question-card:hover::before,
+.question-card.active::before {
+  opacity: 1;
+}
+
+/* Score animation */
+.score-change {
+  position: relative;
+}
+
+.score-change.positive::after {
+  content: attr(data-change);
+  position: absolute;
+  top: -20px;
+  right: 0;
+  color: oklch(0.68 0.20 145);
+  font-weight: bold;
+  animation: slide-up 1s ease-out forwards;
+}
+
+.score-change.negative::after {
+  content: attr(data-change);
+  position: absolute;
+  top: -20px;
+  right: 0;
+  color: oklch(0.58 0.24 25);
+  font-weight: bold;
+  animation: slide-up 1s ease-out forwards;
+}
+
+/* Team colors enhancement */
+.team-card {
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+}
+
+.team-card.active {
+  transform: scale(1.02);
+}
+
+/* Chat message styles */
+.chat-message {
+  animation: slide-up 0.2s ease-out;
+}
+
+.chat-message.system {
+  background: linear-gradient(90deg, transparent, oklch(0.25 0.04 285), transparent);
+}
+
+/* Gage card animation */
+.gage-card {
+  animation: bounce-in 0.5s ease-out;
+}
+
+.gage-severity-leger {
+  border-color: oklch(0.68 0.20 145);
+  box-shadow: 0 0 20px oklch(0.68 0.20 145 / 0.3);
+}
+
+.gage-severity-moyen {
+  border-color: oklch(0.78 0.18 50);
+  box-shadow: 0 0 20px oklch(0.78 0.18 50 / 0.3);
+}
+
+.gage-severity-intense {
+  border-color: oklch(0.70 0.20 35);
+  box-shadow: 0 0 20px oklch(0.70 0.20 35 / 0.3);
+}
+
+.gage-severity-extreme {
+  border-color: oklch(0.58 0.24 25);
+  box-shadow: 0 0 30px oklch(0.58 0.24 25 / 0.5);
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* Power-up effects */
+.powerup-active {
+  animation: glow-pulse 1s ease-in-out infinite;
+}
+
+.powerup-earned {
+  animation: bounce-in 0.5s ease-out, float 2s ease-in-out infinite 0.5s;
+}
+
+/* Winner celebration */
+.winner-card {
+  background: linear-gradient(
+    135deg,
+    oklch(0.82 0.18 85) 0%,
+    oklch(0.75 0.20 65) 50%,
+    oklch(0.82 0.18 85) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradient-shift 2s ease infinite;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .gaming-card {
+    border-radius: 12px;
+  }
+  
+  .question-card::before {
+    display: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
